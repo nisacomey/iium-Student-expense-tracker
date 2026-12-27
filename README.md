@@ -178,6 +178,7 @@ php artisan migrate
 ```bash
 npm install
 ```
+If Windows PowerShell blocks `npm.ps1`, run `npm.cmd install` instead.
 
 ### Step 9: Run the Application
 
