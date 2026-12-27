@@ -78,6 +78,10 @@ The following features have been implemented in the current system:
    - Displays total monthly expenses and remaining balance.
    - Shows budget usage progress.
 
+9. **Media and Saving Tips**
+   - Dedicated `/tips` page accessible from the sidebar navigation.
+   - Displays practical student saving habits, a 50/30/20 budget guide banner (`public/images/tips-banner.jpeg`), and an embedded budgeting video.
+
 ### 4.2 Planned Features / Group Development
 
 The following features are part of the wider project scope and are subject to development and integration:
@@ -86,6 +90,11 @@ The following features are part of the wider project scope and are subject to de
 - Financial education resources and budgeting videos.
 - Saving tips, including the 50/30/20 budgeting rule.
 - Additional financial analytics and visualizations.
+
+### 4.3 Contribution & Media Notes (Saving Tips)
+- **Route & View:** Added the authenticated `/tips` route in `routes/web.php` and the Blade view at `resources/views/tips.blade.php`.
+- **Navigation:** Linked **Saving Tips** in `resources/views/components/layouts/app/sidebar.blade.php`.
+- **Assets:** Added `public/images/tips-banner.jpeg` and an embedded YouTube budgeting guide.
 
 ## 5. Expense Categories
 
