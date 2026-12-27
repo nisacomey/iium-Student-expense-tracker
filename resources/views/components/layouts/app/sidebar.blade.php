@@ -73,6 +73,10 @@
                         Monthly Budget
                     </flux:navlist.item>
 
+                    <flux:navlist.item :href="route('tips')" :current="request()->routeIs('tips')">
+                        Saving Tips
+                    </flux:navlist.item>
+
                 </flux:navlist.group>
 
             </flux:navlist>

@@ -47,6 +47,11 @@ Route::middleware(['auth'])->group(function () {
 
     Volt::route('settings/appearance', 'settings.appearance')
         ->name('settings.appearance');
+
+    // Media / Saving Tips
+    Route::get('/tips', function () {
+        return view('tips');
+    })->name('tips');
 });
 
 require __DIR__.'/auth.php';
