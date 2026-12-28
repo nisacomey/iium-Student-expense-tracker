@@ -4,7 +4,7 @@ A web-based personal expense tracking system designed to help International Isla
 
 ---
 
-## Prepared By – Group Members
+## Prepared By – CSS Sisters
 
 | No. | Name | Matric Number |
 |---|---|---|
