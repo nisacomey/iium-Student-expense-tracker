@@ -93,12 +93,44 @@ effectively.
 
 ## 1.1.2 Problem Statement
 
+University students often face challenges in managing their personal finances due to 
+limited financial resources and different daily expenses. Without a proper system to 
+monitor their spending, students may find it difficult to understand their financial 
+situation and control their expenses.
+
 The main problems identified are:
 
-- Students do not have one simple platform to record and organize their daily expenses.
-- Students may find it difficult to monitor their monthly spending and remaining budget.
-- Manual expense tracking can lead to forgotten transactions and inaccurate records.
-- Students may lack access to simple financial guidance and saving tips.
+1. Difficulty in Tracking Daily Expenses
+
+Students may forget to record their daily expenses, especially when making small 
+purchases. This makes it difficult for them to know how much money they have spent.
+
+2. Lack of Proper Budget Monitoring
+
+Some students do not have a clear way to monitor their monthly budgets. As a result, 
+they may spend more than planned and have insufficient money for the remaining days of 
+the month.
+
+3. Unorganized Expense Records
+
+Recording expenses manually can be time-consuming and difficult to manage. Students may 
+struggle to organize their transactions according to different categories.
+
+4. Lack of Financial Awareness
+
+Some students may not have enough knowledge about saving money and managing their 
+spending habits. Without proper guidance, they may find it difficult to make better 
+financial decisions.
+
+5. Difficulty in Reviewing Spending Patterns
+
+Students may find it difficult to identify which categories consume most of their money
+without a clear spending summary. This makes it harder for them to recognize 
+unnecessary expenses and plan their future spending.
+
+Therefore, the Student Personal Expense Tracker is developed to address these problems 
+by providing a centralized platform for recording expenses, monitoring monthly budgets, 
+organizing transactions, and accessing useful saving tips.
 
 # 1.2 PROJECT OBJECTIVES
 
@@ -110,7 +142,8 @@ The objectives of this project are:
    Personal Needs.
 3. To provide search and filtering functions to make expense records easier to manage.
 4. To calculate monthly expenses, remaining balances, and budget usage.
-5. To provide saving tips and financial guidance to encourage better money management habits.
+5. To provide saving tips and financial guidance to encourage better money management
+   habits.
 
 # 1.3 PROJECT SCOPE
 
@@ -126,7 +159,8 @@ The system includes the following functions:
 - Setting and monitoring monthly budgets.
 - Providing a Saving Tips page with financial guidance.
 
-Advanced banking API integration and live multi-currency exchange features are not included in this project.
+Advanced banking API integration and live multi-currency exchange features are not 
+included in this project.
 
 ## 1.3.2 Target Users
 
@@ -136,13 +170,16 @@ The main target users are:
 - Postgraduate students at IIUM.
 - Students who want to monitor their daily spending and monthly allowance.
 
-The application is particularly useful for students who need a simple way to manage expenses during their studies.
+The application is particularly useful for students who need a simple way to manage 
+expenses during their studies.
 
 ## 1.3.3 Specific Platform
 
-The application is developed as a web-based system that can be accessed through a web browser.
+The application is developed as a web-based system that can be accessed through a web 
+browser.
 
-The development tools include Laravel 12, PHP, Composer, Node.js, npm, Vite, SQL, Visual Studio Code, Git, and GitHub.
+The development tools include Laravel 12, PHP, Composer, Node.js, npm, Vite, SQL, 
+Visual Studio Code, Git, and GitHub.
 
 # 1.4 PROJECT CONSTRAINTS
 
@@ -150,24 +187,30 @@ Several constraints were identified during the development process:
 
 **Time Constraints**
 
-The project must be completed within the limited time provided for the course, including development, testing, and final presentation.
+The project must be completed within the limited time provided for the course, 
+including development, testing, and final presentation.
 
 **Team Coordination**
 
-The project involves three group members who need to coordinate their tasks and development schedules.
+The project involves three group members who need to coordinate their tasks and 
+development schedules.
 
 **Development Environment**
 
-Different computer environments and software configurations may cause issues during installation, development, and testing.
+Different computer environments and software configurations may cause issues during 
+installation, development, and testing.
 
 # 1.5 PROJECT STAGES (MILESTONES)
 
 | Stage | Main Deliverables | Target |
 |---|---|---|
-| Stage 1 | Project proposal, UI mock-ups, ERD, sequence diagram, repository setup, and README | Week 10 |
-| Stage 2 | Laravel setup, database migrations, authentication, and expense CRUD | Week 11 |
+| Stage 1 | Project proposal, UI mock-ups, ERD, sequence diagram, repository setup, and 
+README | Week 10 |
+| Stage 2 | Laravel setup, database migrations, authentication, and expense CRUD | Week 
+11 |
 | Stage 3 | Dashboard, budget tracking, and Saving Tips page | Week 12 |
-| Stage 4 | Branch merging, testing, final README, and project demonstration | Week 12–13 |
+| Stage 4 | Branch merging, testing, final README, and project demonstration | Week 12–
+13 |
 
 # 1.6 SYSTEM REQUIREMENTS AND TECHNOLOGIES
 
@@ -190,9 +233,12 @@ The following technologies and tools are used in the development of the system:
 
 The system is implemented as a web application using the Laravel framework.
 
-The development process includes setting up the Laravel project, creating database migrations and models, developing controllers, designing user interfaces, and connecting the system functions to the database.
+The development process includes setting up the Laravel project, creating database 
+migrations and models, developing controllers, designing user interfaces, and 
+connecting the system functions to the database.
 
-GitHub is used to manage the source code and support collaboration among the three group members.
+GitHub is used to manage the source code and support collaboration among the three 
+group members.
 
 # 1.8 SYSTEM FEATURES
 
@@ -204,7 +250,8 @@ Allows users to register, log in, and log out securely.
 
 **2. Dashboard**
 
-Displays an overview of expenses, monthly spending, budget information, and recent transactions.
+Displays an overview of expenses, monthly spending, budget information, and recent 
+transactions.
 
 **3. Expense Management**
 
@@ -220,15 +267,18 @@ Allows users to search and filter expense records by expense name, category, and
 
 **6. Monthly Budget Tracking**
 
-Allows users to set a monthly budget and monitor their spending, remaining balance, and budget usage.
+Allows users to set a monthly budget and monitor their spending, remaining balance, and 
+budget usage.
 
 **7. Saving Tips and Media**
 
-Provides financial guidance, saving habits, a 50/30/20 budgeting guide, and educational media to encourage responsible spending.
+Provides financial guidance, saving habits, a 50/30/20 budgeting guide, and educational 
+media to encourage responsible spending.
 
 # 1.9 TESTING
 
-Testing is an important part of the development process to ensure that the system functions correctly.
+Testing is an important part of the development process to ensure that the system 
+functions correctly.
 
 The main functions to be tested include:
 
@@ -242,32 +292,61 @@ The main functions to be tested include:
 - Displaying dashboard summaries.
 - Accessing the Saving Tips page.
 
-Testing results and any identified issues should be recorded and reviewed before the final demonstration.
+Testing results and any identified issues should be recorded and reviewed before the 
+final demonstration.
 
 # 2.0 SIGNIFICANCE OF THE PROJECT
 
-**IIUM Students**
+### 2.1 IIUM Students
 
-The application helps students monitor their daily spending, avoid unnecessary expenses, and manage their monthly allowances more effectively.
+The Student Personal Expense Tracker helps IIUM students manage their personal finances 
+more effectively. It allows students to record their daily expenses, monitor their 
+monthly spending, and keep track of their remaining budget. This helps them identify 
+unnecessary expenses, control their spending habits, and manage their monthly 
+allowances wisely.
 
-**Group Members (CSSisters)**
+### 2.2 Group Members (CSSisters)
 
-This project provides practical experience in web application development, database management, Laravel programming, and teamwork using Git and GitHub.
+This project provides valuable hands-on experience for the group members in developing 
+a web-based application. Throughout the development process, the members gain practical
+knowledge of Laravel programming, database management, user interface design, and 
+system development. In addition, working together using Git and GitHub improves 
+teamwork, communication, and collaboration skills.
 
-**Course Learning**
+### 2.3 Course Learning
 
-The project demonstrates how programming concepts, database operations, and user interface design can be combined to develop a useful web-based application.
+This project allows the group members to apply the knowledge and skills learned in the 
+Web Application Development course. It demonstrates how programming concepts, database 
+operations, and user interface design can be integrated to develop a functional web-
+based application. It also provides a better understanding of the application 
+development process, from planning and designing to implementation and testing.
 
 # 2.1 SUMMARY
 
-In conclusion, the Student Personal Expense Tracker is designed to help IIUM students manage their personal finances in a more organized way.
+In conclusion, the Student Personal Expense Tracker is a web-based application 
+developed to help students at the International Islamic University Malaysia (IIUM) 
+manage their personal finances more effectively. The system provides useful features 
+such as user authentication, expense management, expense categorization, search and 
+filter functions, monthly budget tracking, and a Saving Tips page.
 
-Through expense recording, budget monitoring, and saving tips, the application aims to encourage students to develop better financial management habits.
+Through this application, students can record their daily expenses, monitor their 
+monthly spending, and understand their financial habits more clearly. The system also 
+encourages students to plan their budgets, reduce unnecessary spending, and develop 
+better saving habits.
 
-The project also provides valuable experience for the group members in developing a complete web application using modern web development technologies.
+Throughout this project, the group members gained valuable experience in developing a
+web application using Laravel 12, PHP, Blade, Tailwind CSS, and SQL. The project also 
+improved the group's technical knowledge, problem-solving abilities, and teamwork 
+skills through the use of Git and GitHub.
+
+Overall, the Student Personal Expense Tracker aims to provide a simple and convenient 
+solution for IIUM students to manage their daily expenses and make better financial 
+decisions.
 
 # 2.2 REFERENCES
 
-1. CSSisters. (2026). *Student Personal Expense Tracker – Group Project Proposal*. BICS 2305 Web Application Development.
-2. Laravel. (2026). *Laravel 12.x Documentation*. https://laravel.com/docs
-3. GitHub. (2026). *IIUM Student Expense Tracker Repository*. https://github.com/nisacomey/iium-Student-expense-tracker
+1. CSSisters. (2026). *Student Personal Expense Tracker – Group Project Proposal*. BICS
+2. 2305 Web Application Development.
+3. Laravel. (2026). *Laravel 12.x Documentation*. https://laravel.com/docs
+4. GitHub. (2026). *IIUM Student Expense Tracker Repository*.
+5. https://github.com/nisacomey/iium-Student-expense-tracker
