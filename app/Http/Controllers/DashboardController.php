@@ -45,10 +45,11 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
-        // Expense summary by category
-        $categoryExpenses = Expense::where('user_id', $userId)
-            ->selectRaw('category, SUM(amount) as total')
-            ->groupBy('category')
+               // Expense summary by category (join with the categories table)
+        $categoryExpenses = Expense::where('expenses.user_id', $userId)
+            ->join('categories', 'expenses.category_id', '=', 'categories.id')
+            ->selectRaw('categories.name as category, SUM(expenses.amount) as total')
+            ->groupBy('categories.name')
             ->get();
 
         // Monthly spending for the last 6 months

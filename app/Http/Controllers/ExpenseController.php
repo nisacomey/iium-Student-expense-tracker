@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Expense;
+use App\Models\Category;
 use Illuminate\Support\Facades\Auth;
 
 class ExpenseController extends Controller
@@ -11,7 +12,8 @@ class ExpenseController extends Controller
     // Display expenses with search and filters
     public function index(Request $request)
     {
-        $query = Expense::where('user_id', Auth::id());
+        // with('category') loads each expense's category name in one query
+        $query = Expense::with('category')->where('user_id', Auth::id());
 
         // Search by expense name
         if ($request->filled('search')) {
@@ -19,8 +21,8 @@ class ExpenseController extends Controller
         }
 
         // Filter by category
-        if ($request->filled('category')) {
-            $query->where('category', $request->category);
+        if ($request->filled('category_id')) {
+            $query->where('category_id', $request->category_id);
         }
 
         // Filter by date
@@ -29,14 +31,17 @@ class ExpenseController extends Controller
         }
 
         $expenses = $query->latest('expense_date')->get();
+        $categories = Category::all();
 
-        return view('expenses.index', compact('expenses'));
+        return view('expenses.index', compact('expenses', 'categories'));
     }
 
     // Show add expense form
     public function create()
     {
-        return view('expenses.create');
+        $categories = Category::all();
+
+        return view('expenses.create', compact('categories'));
     }
 
     // Save new expense
@@ -45,7 +50,7 @@ class ExpenseController extends Controller
         $validated = $request->validate([
             'expense_name' => 'required|string|max:255',
             'amount' => 'required|numeric|min:0.01',
-            'category' => 'required|string',
+            'category_id' => 'required|exists:categories,id',
             'expense_date' => 'required|date',
             'description' => 'nullable|string',
         ]);
@@ -64,7 +69,9 @@ class ExpenseController extends Controller
         $expense = Expense::where('user_id', Auth::id())
             ->findOrFail($id);
 
-        return view('expenses.edit', compact('expense'));
+        $categories = Category::all();
+
+        return view('expenses.edit', compact('expense', 'categories'));
     }
 
     // Update expense
@@ -73,7 +80,7 @@ class ExpenseController extends Controller
         $validated = $request->validate([
             'expense_name' => 'required|string|max:255',
             'amount' => 'required|numeric|min:0.01',
-            'category' => 'required|string',
+            'category_id' => 'required|exists:categories,id',
             'expense_date' => 'required|date',
             'description' => 'nullable|string',
         ]);

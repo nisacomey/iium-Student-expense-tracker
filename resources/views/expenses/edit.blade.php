@@ -41,16 +41,20 @@
 
                     <div class="mb-5">
                         <label class="mb-2 block font-medium">Category</label>
-                        <select name="category"
+                                                <select name="category_id"
                             class="w-full rounded-xl border border-gray-300 p-3"
                             required>
-                            @foreach(['Food', 'Transportation', 'Education', 'Personal', 'Others'] as $category)
-                                <option value="{{ $category }}"
-                                    {{ old('category', $expense->category) == $category ? 'selected' : '' }}>
-                                    {{ $category }}
+                            <option value="">Select Category</option>
+                            @foreach($categories as $category)
+                                <option value="{{ $category->id }}"
+                                    {{ old('category_id', $expense->category_id) == $category->id ? 'selected' : '' }}>
+                                    {{ $category->name }}
                                 </option>
                             @endforeach
                         </select>
+                        @error('category_id')
+                            <p class="text-sm text-red-500">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <div class="mb-5">

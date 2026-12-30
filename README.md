@@ -96,16 +96,80 @@ The following features are part of the wider project scope and are subject to de
 - **Navigation:** Linked **Saving Tips** in `resources/views/components/layouts/app/sidebar.blade.php`.
 - **Assets:** Added `public/images/tips-banner.jpeg` and an embedded YouTube budgeting guide.
 
+### 4.4 Contribution Notes (Database, Categories & Relationships)
+- **Migrations:** Added `create_categories_table` and `update_expenses_table_add_category_id`, which replaces the old text `category` column in `expenses` with a `category_id` foreign key.
+- **Model & Seeder:** Added the `Category` model and `CategorySeeder`, which loads the 5 fixed categories. `DatabaseSeeder` now calls `CategorySeeder`.
+- **Relationships:** `User` hasMany `Expense` and `Budget`; `Category` hasMany `Expense`; `Expense` belongsTo `User` and `Category`; `Budget` belongsTo `User`.
+- **Expense CRUD:** Updated `ExpenseController` and the Add, Edit and My Expenses views to load categories from the database and validate `category_id`. Updated the Dashboard category summary to join the `categories` table.
+
 ## 5. Expense Categories
 
-The system supports expense categorization to help students organize their spending, including:
+The system supports expense categorization to help students organize their spending. The categories are stored in the `categories` table and loaded by `CategorySeeder`:
 
 - Food
 - Transportation
 - Education
-- Personal Needs
+- Personal
+- Others
 
-## 6. Technologies Used
+## 6. Database Design (ERD)
+
+The database has four main tables. The `users` table comes from the Laravel Livewire starter kit; `categories`, `expenses` and `budgets` are created with Laravel migrations.
+
+```mermaid
+erDiagram
+    USERS ||--o{ EXPENSES : records
+    USERS ||--o{ BUDGETS : sets
+    CATEGORIES ||--o{ EXPENSES : groups
+
+    USERS {
+        bigint id PK
+        string name
+        string email UK
+        string password
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    CATEGORIES {
+        bigint id PK
+        string name UK
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    EXPENSES {
+        bigint id PK
+        bigint user_id FK
+        bigint category_id FK
+        string expense_name
+        decimal amount
+        date expense_date
+        text description
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    BUDGETS {
+        bigint id PK
+        bigint user_id FK
+        decimal amount
+        tinyint month
+        smallint year
+        timestamp created_at
+        timestamp updated_at
+    }
+```
+
+| Relationship | Type | Meaning |
+|---|---|---|
+| `users` → `expenses` | One-to-Many | One student records many expenses; each expense belongs to one student. |
+| `users` → `budgets` | One-to-Many | One student sets one budget per month (`user_id` + `month` + `year` is unique). |
+| `categories` → `expenses` | One-to-Many | One category groups many expenses; each expense has one category. |
+
+Each student can only view and change their own expenses and budgets.
+
+## 7. Technologies Used
 
 The project uses the following technologies and development tools:
 
@@ -117,7 +181,7 @@ The project uses the following technologies and development tools:
 - **Dependency Management:** Composer and npm
 - **Version Control:** Git and GitHub
 
-## 7. System Requirements
+## 8. System Requirements
 
 Before running the project, ensure that the following tools are installed:
 
@@ -127,7 +191,7 @@ Before running the project, ensure that the following tools are installed:
 - A supported database
 - Laravel-compatible development environment
 
-## 8. Installation and Setup
+## 9. Installation and Setup
 
 Follow the steps below to run the project locally.
 
@@ -167,11 +231,14 @@ php artisan key:generate
 
 Update the database configuration in the `.env` file according to your local database setup.
 
-### Step 7: Run Database Migrations
+### Step 7: Run Database Migrations and Load the Categories
 
 ```bash
 php artisan migrate
+php artisan db:seed
 ```
+
+`db:seed` loads the 5 expense categories. Without it, the Category dropdown on the Add Expense page is empty.
 
 ### Step 8: Install Frontend Dependencies
 
@@ -190,7 +257,7 @@ Open the application in your browser:
 
 `http://localhost:8000`
 
-## 9. Project Purpose and Expected Outcome
+## 10. Project Purpose and Expected Outcome
 
 This project aims to encourage better financial awareness and responsible spending 
 among IIUM students.
@@ -201,11 +268,20 @@ financial management practices.
 
 The expected outcome is a user-friendly system that supports students in managing their personal finances more effectively.
 
-## 10. GitHub Repository
+## 11. GitHub Repository
 
 **Project Repository:**
 
 https://github.com/nisacomey/iium-Student-expense-tracker
 
+
+## 12. References
+
+- Laravel. (n.d.-a). *Laravel 12.x documentation*. Retrieved December 29, 2026, from https://laravel.com/docs/12.x
+- Laravel. (n.d.-b). *Livewire starter kit*. Retrieved December 29, 2026, from https://laravel.com/docs/12.x/starter-kits
+- Oracle. (n.d.). *MySQL 8.0 reference manual*. Retrieved December 29, 2026, from https://dev.mysql.com/doc/refman/8.0/en/
+- The PHP Group. (n.d.). *PHP manual*. Retrieved December 29, 2026, from https://www.php.net/manual/en/
+- Stauffer, M. (2017). *Laravel: Up and running*. O'Reilly Media.
+- Welling, L., & Thomson, L. (2016). *PHP and MySQL web development* (5th ed.). Sams Publishing.
 
 **Developed as a group academic project at the International Islamic University Malaysia (IIUM).**

@@ -281,7 +281,7 @@
                                     </td>
 
                                     <td class="p-4">
-                                        {{ $expense->category }}
+                                        {{ $expense->category?->name ?? 'No category' }}
                                     </td>
 
                                     <td class="p-4">
