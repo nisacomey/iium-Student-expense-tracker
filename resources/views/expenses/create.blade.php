@@ -47,17 +47,18 @@
                         <label class="mb-2 block font-medium text-[#594B50]">
                             Category
                         </label>
-                        <select name="category"
+                                                <select name="category_id"
                             class="w-full rounded-xl border border-gray-300 p-3"
                             required>
                             <option value="">Select Category</option>
-                            <option value="Food">Food</option>
-                            <option value="Transportation">Transportation</option>
-                            <option value="Education">Education</option>
-                            <option value="Personal">Personal</option>
-                            <option value="Others">Others</option>
+                            @foreach($categories as $category)
+                                <option value="{{ $category->id }}"
+                                    {{ old('category_id') == $category->id ? 'selected' : '' }}>
+                                    {{ $category->name }}
+                                </option>
+                            @endforeach
                         </select>
-                        @error('category')
+                        @error('category_id')
                             <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
                         @enderror
                     </div>

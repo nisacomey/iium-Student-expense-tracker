@@ -57,4 +57,16 @@ class User extends Authenticatable // implements MustVerifyEmail
             ->map(fn (string $name) => Str::of($name)->substr(0, 1))
             ->implode('');
     }
+    
+    // One user has many expenses
+    public function expenses()
+    {
+        return $this->hasMany(Expense::class);
+    }
+
+    // One user has many monthly budgets
+    public function budgets()
+    {
+        return $this->hasMany(Budget::class);
+    }
 }

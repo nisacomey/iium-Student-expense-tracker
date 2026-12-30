@@ -240,6 +240,80 @@ connecting the system functions to the database.
 GitHub is used to manage the source code and support collaboration among the three 
 group members.
 
+## 1.7.1 Database Design (ERD)
+
+The database has four main tables. The `users` table comes from the Laravel Livewire starter kit, while `categories`, `expenses` and `budgets` are created with Laravel migrations. The 5 expense categories are loaded by `CategorySeeder`.
+
+```mermaid
+erDiagram
+    USERS ||--o{ EXPENSES : records
+    USERS ||--o{ BUDGETS : sets
+    CATEGORIES ||--o{ EXPENSES : groups
+
+    USERS {
+        bigint id PK
+        string name
+        string email UK
+        string password
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    CATEGORIES {
+        bigint id PK
+        string name UK
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    EXPENSES {
+        bigint id PK
+        bigint user_id FK
+        bigint category_id FK
+        string expense_name
+        decimal amount
+        date expense_date
+        text description
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    BUDGETS {
+        bigint id PK
+        bigint user_id FK
+        decimal amount
+        tinyint month
+        smallint year
+        timestamp created_at
+        timestamp updated_at
+    }
+```
+
+| Relationship | Type | Meaning |
+|---|---|---|
+| `users` → `expenses` | One-to-Many | One student records many expenses; each expense belongs to one student. |
+| `users` → `budgets` | One-to-Many | One student sets one budget per month (`user_id` + `month` + `year` is unique). |
+| `categories` → `expenses` | One-to-Many | One category groups many expenses; each expense has one category. |
+
+Each student can only view and change their own expenses and budgets.
+
+## 1.7.2 Running the Project
+
+After cloning the repository, run:
+
+```bash
+composer install
+copy .env.example .env
+php artisan key:generate
+php artisan migrate
+php artisan db:seed
+npm install
+npm run dev
+php artisan serve
+```
+
+Set the `DB_` lines in `.env` to your local MySQL database before running `php artisan migrate`. `php artisan db:seed` loads the 5 expense categories; without it, the Category dropdown on the Add Expense page is empty.
+
 # 1.8 SYSTEM FEATURES
 
 The main features of the Student Personal Expense Tracker include:
@@ -259,7 +333,7 @@ Allows users to add, view, edit, and delete their expense records.
 
 **4. Expense Categories**
 
-Organizes expenses into Food, Transportation, Education, and Personal Needs.
+Organizes expenses into Food, Transportation, Education, Personal, and Others. The categories are stored in the `categories` table and loaded by `CategorySeeder`.
 
 **5. Search and Filter**
 

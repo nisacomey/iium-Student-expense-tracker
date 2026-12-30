@@ -160,7 +160,7 @@
                                     {{ $expense->expense_name }}
                                 </td>
                                 <td class="px-4 py-3 text-gray-600">
-                                    {{ $expense->category }}
+                                    {{ $expense->category?->name ?? 'No category' }}
                                 </td>
                                 <td class="px-4 py-3 text-gray-600">
                                     {{ \Carbon\Carbon::parse($expense->expense_date)->format('d M Y') }}
