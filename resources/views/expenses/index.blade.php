@@ -24,6 +24,49 @@
                     {{ session('success') }}
                 </div>
             @endif
+            
+            <!-- Search and Filter -->
+            <form method="GET" action="{{ route('expenses.index') }}"
+                class="mb-6 rounded-xl bg-white p-5 shadow">
+                <div class="grid gap-4 md:grid-cols-4">
+                    <div>
+                        <label class="mb-2 block text-sm font-medium text-[#594B50]">Search</label>
+                        <input type="text" name="search" value="{{ request('search') }}"
+                            placeholder="Expense name..."
+                            class="w-full rounded-lg border border-gray-300 p-2">
+                    </div>
+
+                    <div>
+                        <label class="mb-2 block text-sm font-medium text-[#594B50]">Category</label>
+                        <select name="category_id" class="w-full rounded-lg border border-gray-300 p-2">
+                            <option value="">All Categories</option>
+                            @foreach($categories as $category)
+                                <option value="{{ $category->id }}"
+                                    {{ request('category_id') == $category->id ? 'selected' : '' }}>
+                                    {{ $category->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="mb-2 block text-sm font-medium text-[#594B50]">Date</label>
+                        <input type="date" name="date" value="{{ request('date') }}"
+                            class="w-full rounded-lg border border-gray-300 p-2">
+                    </div>
+
+                    <div class="flex items-end gap-2">
+                        <button type="submit"
+                            class="rounded-lg bg-[#647C70] px-4 py-2 font-semibold text-white hover:bg-[#52695D]">
+                            Search
+                        </button>
+                        <a href="{{ route('expenses.index') }}"
+                            class="rounded-lg bg-[#F3E5E5] px-4 py-2 text-[#594B50]">
+                            Reset
+                        </a>
+                    </div>
+                </div>
+            </form>
 
             <div class="overflow-hidden rounded-xl bg-white shadow">
                 <div class="border-b border-gray-100 p-5">
