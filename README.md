@@ -1,120 +1,248 @@
-# Student Personal Expense Tracker
+# BICS 2305 – WEB APPLICATION DEVELOPMENT
 
-A web-based personal expense tracking system designed to help International Islamic University Malaysia (IIUM) students manage their daily expenses, monitor their spending habits, and plan their monthly budgets.
+# GROUP PROJECT REPORT
 
----
+## STUDENT PERSONAL EXPENSE TRACKER
+### (IIUM STUDENT EXPENSE TRACKER)
 
-## Prepared By – CSS Sisters
+**Section:** 1  
+**Group:** CSSisters  
+**Lecturer:** Najhan bin Muhammad Ibrahim
 
-| No. | Name | Matric Number |
+### Group Members
+
+| No. | Full Name | Matric Number |
 |---|---|---|
-| 1. | ASNIMAA SURUURI BINTI MD TAJUDIN | 2320288 |
-| 2. | NUR NISA SYA'IRAH BINTI SUBKI LATIF | 2424880 |
-| 3. | RAHMAH ZAHRA URFA | 2411820 |
-
-**Institution:** International Islamic University Malaysia (IIUM)
+| 1 | ASNIMAA SURUURI BINTI MD TAJUDIN | 2320288 |
+| 2 | NUR NISA SYA'IRAH BINTI SUBKI LATIF | 2424880 |
+| 3 | RAHMAH ZAHRA URFA | 2411820 |
 
 ---
 
-## 1. Project Overview
+# TABLE OF CONTENTS
 
-Managing personal finances is an important skill for university students, especially when they need to balance their daily expenses with limited financial resources.
+1.0 Introduction  
+1.1 Problem Description  
+1.2 Project Objectives  
+1.3 Project Scope  
+1.4 Project Constraints  
+1.5 Project Stages (Milestones)  
+1.6 System Requirements and Technologies  
+1.7 System Implementation  
+1.8 System Features  
+1.9 Testing  
+2.0 Significance of the Project  
+2.1 Summary  
+2.2 References  
 
-The Student Personal Expense Tracker is developed to provide IIUM students with a convenient and organized platform to record, categorize, and monitor their personal expenses.
+---
 
-The system helps students understand their spending patterns, manage monthly budgets, and make better financial decisions.
+# 1.0 INTRODUCTION
 
-## 2. Project Objectives
+The Student Personal Expense Tracker, also known as the IIUM Student Expense Tracker, 
+is a web-based application developed by Group CSSisters for students at the 
+International Islamic University Malaysia (IIUM).
+
+The main purpose of this application is to help students manage their personal finances
+by recording daily expenses, organising spending into different categories, and 
+monitoring their monthly budgets. It provides a convenient platform for students to 
+keep track of their spending instead of relying on manual records or remembering their
+expenses.
+
+The system includes several features, such as user registration and login, a dashboard
+displaying expense summaries, expense management (add, view, edit, and delete), and
+search and filter functions. It also provides monthly budget tracking to help students
+monitor their spending and remaining balance. In addition, the Saving Tips page 
+provides useful information and guidance to encourage better financial habits.
+
+The application is developed using Laravel 12, PHP, Blade, Tailwind CSS, and a 
+relational database. Through this project, the team aims to provide a simple and user-
+friendly solution that supports IIUM students in managing their daily expenses and 
+developing better budgeting habits.
+
+# 1.1 PROBLEM DESCRIPTION
+
+## 1.1.1 Background of the Problem
+
+Managing personal finances is an important skill for university students. During their
+studies, students need to manage their money to cover various daily expenses such as 
+food, transportation, education, accommodation, and personal needs. Most students 
+depend on monthly allowances, scholarships, or financial support from their families. 
+Therefore, managing their money wisely is important to ensure that they have enough 
+funds throughout the semester.
+
+However, some students may find it difficult to keep track of their daily spending. 
+They may forget to record small purchases, have difficulty identifying where their 
+money goes, or spend more than their planned budget. Without proper expense records,
+students may struggle to understand their spending habits and control unnecessary 
+expenses.
+
+Although students can use notebooks or basic applications to record their expenses, 
+these methods may not provide an organized way to categorize expenses, monitor monthly 
+budgets, and view spending summaries in one place.
+
+Therefore, the Student Personal Expense Tracker is proposed as a web-based application 
+specifically designed for IIUM students. The system provides a convenient platform for 
+recording daily expenses, organizing spending into categories, monitoring monthly 
+budgets, and viewing financial summaries. It also aims to provide saving tips to 
+encourage students to develop better financial habits.
+
+Through this application, students can become more aware of their spending patterns, 
+make better financial decisions, and manage their limited financial resources more 
+effectively.
+
+## 1.1.2 Problem Statement
+
+University students often face challenges in managing their personal finances due to 
+limited financial resources and different daily expenses. Without a proper system to 
+monitor their spending, students may find it difficult to understand their financial 
+situation and control their expenses.
+
+The main problems identified are:
+
+1. Difficulty in Tracking Daily Expenses
+
+Students may forget to record their daily expenses, especially when making small 
+purchases. This makes it difficult for them to know how much money they have spent.
+
+2. Lack of Proper Budget Monitoring
+
+Some students do not have a clear way to monitor their monthly budgets. As a result, 
+they may spend more than planned and have insufficient money for the remaining days of 
+the month.
+
+3. Unorganized Expense Records
+
+Recording expenses manually can be time-consuming and difficult to manage. Students may 
+struggle to organize their transactions according to different categories.
+
+4. Lack of Financial Awareness
+
+Some students may not have enough knowledge about saving money and managing their 
+spending habits. Without proper guidance, they may find it difficult to make better 
+financial decisions.
+
+5. Difficulty in Reviewing Spending Patterns
+
+Students may find it difficult to identify which categories consume most of their money
+without a clear spending summary. This makes it harder for them to recognize 
+unnecessary expenses and plan their future spending.
+
+Therefore, the Student Personal Expense Tracker is developed to address these problems 
+by providing a centralized platform for recording expenses, monitoring monthly budgets, 
+organizing transactions, and accessing useful saving tips.
+
+# 1.2 PROJECT OBJECTIVES
 
 The objectives of this project are:
 
-- To provide a convenient platform for IIUM students to record their daily expenses.
-- To help students categorize and monitor their spending.
-- To enable students to manage their monthly budgets.
-- To provide expense summaries to support better financial planning.
-- To encourage responsible spending and improve financial awareness among students.
+1. To develop a web-based application that allows students to record, view, edit, and
+   delete their daily expenses.
+2. To organize expenses into categories such as Food, Transportation, Education, and
+   Personal Needs.
+3. To provide search and filtering functions to make expense records easier to manage.
+4. To calculate monthly expenses, remaining balances, and budget usage.
+5. To provide saving tips and financial guidance to encourage better money management
+   habits.
 
-## 3. Target Users
+# 1.3 PROJECT SCOPE
 
-The primary target users are students of the International Islamic University Malaysia (IIUM).
+## 1.3.1 Scope
 
-The system is designed for students who want to manage their personal finances, track daily expenses, and monitor their monthly budgets more effectively.
+The system includes the following functions:
 
-## 4. System Features
+- User registration, login, and logout.
+- Dashboard displaying expense summaries.
+- Adding, viewing, editing, and deleting expense records.
+- Categorizing expenses.
+- Searching and filtering expenses by name, category, and date.
+- Setting and monitoring monthly budgets.
+- Providing a Saving Tips page with financial guidance.
 
-### 4.1 Developed Features
+Advanced banking API integration and live multi-currency exchange features are not 
+included in this project.
 
-The following features have been implemented in the current system:
+## 1.3.2 Target Users
 
-1. **User Authentication**
-   - User registration and login.
-   - Secure access to personal expense records.
+The main target users are:
 
-2. **Dashboard**
-   - Displays total expenses.
-   - Shows monthly spending summaries.
-   - Displays monthly budget information.
-   - Shows recent expense records and spending visualizations.
+- Undergraduate students at IIUM.
+- Postgraduate students at IIUM.
+- Students who want to monitor their daily spending and monthly allowance.
 
-3. **Add Expense**
-   - Allows users to record new expenses.
-   - Includes expense name, amount, category, date, and description.
+The application is particularly useful for students who need a simple way to manage 
+expenses during their studies.
 
-4. **View Expenses**
-   - Displays recorded expense information.
+## 1.3.3 Specific Platform
 
-5. **Edit Expense**
-   - Allows users to update existing expense records.
+The application is developed as a web-based system that can be accessed through a web 
+browser.
 
-6. **Delete Expense**
-   - Allows users to remove unwanted expense records.
+The development tools include Laravel 12, PHP, Composer, Node.js, npm, Vite, SQL, 
+Visual Studio Code, Git, and GitHub.
 
-7. **Search and Filter**
-   - Search expenses by name.
-   - Filter expenses by category and date.
+# 1.4 PROJECT CONSTRAINTS
 
-8. **Monthly Budget Management**
-   - Allows users to set a monthly budget.
-   - Displays total monthly expenses and remaining balance.
-   - Shows budget usage progress.
+Several constraints were identified during the development process:
 
-9. **Media and Saving Tips**
-   - Dedicated `/tips` page accessible from the sidebar navigation.
-   - Displays practical student saving habits, a 50/30/20 budget guide banner (`public/images/tips-banner.jpeg`), and an embedded budgeting video.
+**Time Constraints**
 
-### 4.2 Planned Features / Group Development
+The project must be completed within the limited time provided for the course, 
+including development, testing, and final presentation.
 
-The following features are part of the wider project scope and are subject to development and integration:
+**Team Coordination**
 
-- Media and Saving Tips Page.
-- Financial education resources and budgeting videos.
-- Saving tips, including the 50/30/20 budgeting rule.
-- Additional financial analytics and visualizations.
+The project involves three group members who need to coordinate their tasks and 
+development schedules.
 
-### 4.3 Contribution & Media Notes (Saving Tips)
-- **Route & View:** Added the authenticated `/tips` route in `routes/web.php` and the Blade view at `resources/views/tips.blade.php`.
-- **Navigation:** Linked **Saving Tips** in `resources/views/components/layouts/app/sidebar.blade.php`.
-- **Assets:** Added `public/images/tips-banner.jpeg` and an embedded YouTube budgeting guide.
+**Development Environment**
 
-### 4.4 Contribution Notes (Database, Categories & Relationships)
-- **Migrations:** Added `create_categories_table` and `update_expenses_table_add_category_id`, which replaces the old text `category` column in `expenses` with a `category_id` foreign key.
-- **Model & Seeder:** Added the `Category` model and `CategorySeeder`, which loads the 5 fixed categories. `DatabaseSeeder` now calls `CategorySeeder`.
-- **Relationships:** `User` hasMany `Expense` and `Budget`; `Category` hasMany `Expense`; `Expense` belongsTo `User` and `Category`; `Budget` belongsTo `User`.
-- **Expense CRUD:** Updated `ExpenseController` and the Add, Edit and My Expenses views to load categories from the database and validate `category_id`. Updated the Dashboard category summary to join the `categories` table.
+Different computer environments and software configurations may cause issues during 
+installation, development, and testing.
 
-## 5. Expense Categories
+# 1.5 PROJECT STAGES (MILESTONES)
 
-The system supports expense categorization to help students organize their spending. The categories are stored in the `categories` table and loaded by `CategorySeeder`:
+| Stage | Main Deliverables | Target |
+|---|---|---|
+| Stage 1 | Project proposal, UI mock-ups, ERD, sequence diagram, repository setup, and 
+README | Week 10 |
+| Stage 2 | Laravel setup, database migrations, authentication, and expense CRUD | Week 
+11 |
+| Stage 3 | Dashboard, budget tracking, and Saving Tips page | Week 12 |
+| Stage 4 | Branch merging, testing, final README, and project demonstration | Week 12–
+13 |
 
-- Food
-- Transportation
-- Education
-- Personal
-- Others
+# 1.6 SYSTEM REQUIREMENTS AND TECHNOLOGIES
 
-## 6. Database Design (ERD)
+The following technologies and tools are used in the development of the system:
 
-The database has four main tables. The `users` table comes from the Laravel Livewire starter kit; `categories`, `expenses` and `budgets` are created with Laravel migrations.
+| Technology / Tool | Purpose |
+|---|---|
+| Laravel 12 | Web application framework |
+| PHP | Backend programming language |
+| Blade | Creating web page layouts |
+| Tailwind CSS | User interface styling |
+| SQL Database | Storing user and expense records |
+| Composer | Managing PHP dependencies |
+| Node.js and npm | Managing frontend dependencies |
+| Vite | Frontend asset building |
+| Visual Studio Code | Development environment |
+| Git and GitHub | Version control and team collaboration |
+
+# 1.7 SYSTEM IMPLEMENTATION
+
+The system is implemented as a web application using the Laravel framework.
+
+The development process includes setting up the Laravel project, creating database 
+migrations and models, developing controllers, designing user interfaces, and 
+connecting the system functions to the database.
+
+GitHub is used to manage the source code and support collaboration among the three 
+group members.
+
+## 1.7.1 Database Design (ERD)
+
+The database has four main tables. The `users` table comes from the Laravel Livewire starter kit, while `categories`, `expenses` and `budgets` are created with Laravel migrations. The 5 expense categories are loaded by `CategorySeeder`.
 
 ```mermaid
 erDiagram
@@ -169,119 +297,130 @@ erDiagram
 
 Each student can only view and change their own expenses and budgets.
 
-## 7. Technologies Used
+## 1.7.2 Running the Project
 
-The project uses the following technologies and development tools:
-
-- **Backend Framework:** Laravel 12
-- **Programming Language:** PHP
-- **Frontend:** Blade, Livewire, Tailwind CSS
-- **Database:** Configured relational database
-- **Development Environment:** Visual Studio Code
-- **Dependency Management:** Composer and npm
-- **Version Control:** Git and GitHub
-
-## 8. System Requirements
-
-Before running the project, ensure that the following tools are installed:
-
-- PHP 8.2 or later
-- Composer
-- Node.js and npm
-- A supported database
-- Laravel-compatible development environment
-
-## 9. Installation and Setup
-
-Follow the steps below to run the project locally.
-
-### Step 1: Clone the Repository
-
-```bash
-git clone https://github.com/nisacomey/iium-Student-expense-tracker.git
-```
-
-### Step 2: Navigate to the Project Folder
-
-```bash
-cd iium-Student-expense-tracker
-```
-
-### Step 3: Install PHP Dependencies
+After cloning the repository, run:
 
 ```bash
 composer install
-```
-
-### Step 4: Create the Environment File
-
-For Windows PowerShell:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-### Step 5: Generate the Application Key
-
-```bash
+copy .env.example .env
 php artisan key:generate
-```
-
-### Step 6: Configure the Database
-
-Update the database configuration in the `.env` file according to your local database setup.
-
-### Step 7: Run Database Migrations and Load the Categories
-
-```bash
 php artisan migrate
 php artisan db:seed
-```
-
-`db:seed` loads the 5 expense categories. Without it, the Category dropdown on the Add Expense page is empty.
-
-### Step 8: Install Frontend Dependencies
-
-```bash
 npm install
-```
-If Windows PowerShell blocks `npm.ps1`, run `npm.cmd install` instead.
-
-### Step 9: Run the Application
-
-```bash
-composer run dev
+npm run dev
+php artisan serve
 ```
 
-Open the application in your browser:
+Set the `DB_` lines in `.env` to your local MySQL database before running `php artisan migrate`. `php artisan db:seed` loads the 5 expense categories; without it, the Category dropdown on the Add Expense page is empty.
 
-`http://localhost:8000`
+# 1.8 SYSTEM FEATURES
 
-## 10. Project Purpose and Expected Outcome
+The main features of the Student Personal Expense Tracker include:
 
-This project aims to encourage better financial awareness and responsible spending 
-among IIUM students.
+**1. User Authentication**
 
-Through an organized expense tracking and budgeting platform, students can monitor
-their financial activities, understand their spending habits, and develop better
-financial management practices.
+Allows users to register, log in, and log out securely.
 
-The expected outcome is a user-friendly system that supports students in managing their personal finances more effectively.
+**2. Dashboard**
 
-## 11. GitHub Repository
+Displays an overview of expenses, monthly spending, budget information, and recent 
+transactions.
 
-**Project Repository:**
+**3. Expense Management**
 
-https://github.com/nisacomey/iium-Student-expense-tracker
+Allows users to add, view, edit, and delete their expense records.
 
+**4. Expense Categories**
 
-## 12. References
+Organizes expenses into Food, Transportation, Education, Personal, and Others. The categories are stored in the `categories` table and loaded by `CategorySeeder`.
 
-- Laravel. (n.d.-a). *Laravel 12.x documentation*. Retrieved December 29, 2026, from https://laravel.com/docs/12.x
-- Laravel. (n.d.-b). *Livewire starter kit*. Retrieved December 29, 2026, from https://laravel.com/docs/12.x/starter-kits
-- Oracle. (n.d.). *MySQL 8.0 reference manual*. Retrieved December 29, 2026, from https://dev.mysql.com/doc/refman/8.0/en/
-- The PHP Group. (n.d.). *PHP manual*. Retrieved December 29, 2026, from https://www.php.net/manual/en/
-- Stauffer, M. (2017). *Laravel: Up and running*. O'Reilly Media.
-- Welling, L., & Thomson, L. (2016). *PHP and MySQL web development* (5th ed.). Sams Publishing.
+**5. Search and Filter**
 
-**Developed as a group academic project at the International Islamic University Malaysia (IIUM).**
+Allows users to search and filter expense records by expense name, category, and date.
+
+**6. Monthly Budget Tracking**
+
+Allows users to set a monthly budget and monitor their spending, remaining balance, and 
+budget usage.
+
+**7. Saving Tips and Media**
+
+Provides financial guidance, saving habits, a 50/30/20 budgeting guide, and educational 
+media to encourage responsible spending.
+
+# 1.9 TESTING
+
+Testing is an important part of the development process to ensure that the system 
+functions correctly.
+
+The main functions to be tested include:
+
+- User registration and login.
+- Adding new expense records.
+- Viewing expense records.
+- Editing existing expense records.
+- Deleting expense records.
+- Searching and filtering expenses.
+- Setting and calculating monthly budgets.
+- Displaying dashboard summaries.
+- Accessing the Saving Tips page.
+
+Testing results and any identified issues should be recorded and reviewed before the 
+final demonstration.
+
+# 2.0 SIGNIFICANCE OF THE PROJECT
+
+### 2.1 IIUM Students
+
+The Student Personal Expense Tracker helps IIUM students manage their personal finances 
+more effectively. It allows students to record their daily expenses, monitor their 
+monthly spending, and keep track of their remaining budget. This helps them identify 
+unnecessary expenses, control their spending habits, and manage their monthly 
+allowances wisely.
+
+### 2.2 Group Members (CSSisters)
+
+This project provides valuable hands-on experience for the group members in developing 
+a web-based application. Throughout the development process, the members gain practical
+knowledge of Laravel programming, database management, user interface design, and 
+system development. In addition, working together using Git and GitHub improves 
+teamwork, communication, and collaboration skills.
+
+### 2.3 Course Learning
+
+This project allows the group members to apply the knowledge and skills learned in the 
+Web Application Development course. It demonstrates how programming concepts, database 
+operations, and user interface design can be integrated to develop a functional web-
+based application. It also provides a better understanding of the application 
+development process, from planning and designing to implementation and testing.
+
+# 2.1 SUMMARY
+
+In conclusion, the Student Personal Expense Tracker is a web-based application 
+developed to help students at the International Islamic University Malaysia (IIUM) 
+manage their personal finances more effectively. The system provides useful features 
+such as user authentication, expense management, expense categorization, search and 
+filter functions, monthly budget tracking, and a Saving Tips page.
+
+Through this application, students can record their daily expenses, monitor their 
+monthly spending, and understand their financial habits more clearly. The system also 
+encourages students to plan their budgets, reduce unnecessary spending, and develop 
+better saving habits.
+
+Throughout this project, the group members gained valuable experience in developing a
+web application using Laravel 12, PHP, Blade, Tailwind CSS, and SQL. The project also 
+improved the group's technical knowledge, problem-solving abilities, and teamwork 
+skills through the use of Git and GitHub.
+
+Overall, the Student Personal Expense Tracker aims to provide a simple and convenient 
+solution for IIUM students to manage their daily expenses and make better financial 
+decisions.
+
+# 2.2 REFERENCES
+
+1. CSSisters. (2026). *Student Personal Expense Tracker – Group Project Proposal*. BICS
+2. 2305 Web Application Development.
+3. Laravel. (2026). *Laravel 12.x Documentation*. https://laravel.com/docs
+4. GitHub. (2026). *IIUM Student Expense Tracker Repository*.
+5. https://github.com/nisacomey/iium-Student-expense-tracker
