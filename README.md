@@ -21,19 +21,19 @@
 
 # TABLE OF CONTENTS
 
-1.0 Introduction  
-1.1 Problem Description  
-1.2 Project Objectives  
-1.3 Project Scope  
-1.4 Project Constraints  
-1.5 Project Stages (Milestones)  
-1.6 System Requirements and Technologies  
-1.7 System Implementation  
-1.8 System Features  
-1.9 Testing  
-2.0 Significance of the Project  
-2.1 Summary  
-2.2 References  
+- [1.0 Introduction](#10-introduction)
+- [1.1 Problem Description](#11-problem-description)
+- [1.2 Project Objectives](#12-project-objectives)
+- [1.3 Project Scope](#13-project-scope)
+- [1.4 Project Constraints](#14-project-constraints)
+- [1.5 Project Stages (Milestones)](#15-project-stages-milestones)
+- [1.6 System Requirements and Technologies](#16-system-requirements-and-technologies)
+- [1.7 System Implementation](#17-system-implementation)
+- [1.8 System Features](#18-system-features)
+- [1.9 Testing](#19-testing)
+- [2.0 Significance of the Project](#20-significance-of-the-project)
+- [2.1 Summary](#21-summary)
+- [2.2 References](#22-references)
 
 ---
 
@@ -151,13 +151,10 @@ Different computer environments and software configurations may cause issues dur
 
 | Stage | Main Deliverables | Target |
 |---|---|---|
-| Stage 1 | Project proposal, UI mock-ups, ERD, sequence diagram, repository setup, and 
-README | Week 10 |
-| Stage 2 | Laravel setup, database migrations, authentication, and expense CRUD | Week 
-11 |
+| Stage 1 | Project proposal, UI mock-ups, ERD, sequence diagram, repository setup, and README | Week 10 |
+| Stage 2 | Laravel setup, database migrations, authentication, and expense CRUD | Week 11 |
 | Stage 3 | Dashboard, budget tracking, and Saving Tips page | Week 12 |
-| Stage 4 | Branch merging, testing, final README, and project demonstration | Week 12–
-13 |
+| Stage 4 | Branch merging, testing, final README, and project demonstration | Week 12–13 |
 
 # 1.6 SYSTEM REQUIREMENTS AND TECHNOLOGIES
 
@@ -339,15 +336,15 @@ Testing results and any identified issues should be recorded and reviewed before
 
 # 2.0 SIGNIFICANCE OF THE PROJECT
 
-### 2.1 IIUM Students
+### 2.0.1 IIUM Students
 
 The Student Personal Expense Tracker helps IIUM students manage their personal finances more effectively. It allows students to record their daily expenses, monitor their monthly spending, and keep track of their remaining budget. This helps them identify unnecessary expenses, control their spending habits, and manage their monthly allowances wisely.
 
-### 2.2 Group Members (CSSisters)
+### 2.0.2 Group Members (CSSisters)
 
 This project provides valuable hands-on experience for the group members in developing a web-based application. Throughout the development process, the members gain practical knowledge of Laravel programming, database management, user interface design, and system development. In addition, working together using Git and GitHub improves teamwork, communication, and collaboration skills.
 
-### 2.3 Course Learning
+### 2.0.3 Course Learning
 
 This project allows the group members to apply the knowledge and skills learned in the Web Application Development course. It demonstrates how programming concepts, database operations, and user interface design can be integrated to develop a functional web-based application. It also provides a better understanding of the application development process, from planning and designing to implementation and testing.
 
